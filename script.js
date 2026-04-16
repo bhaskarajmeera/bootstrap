@@ -5,8 +5,8 @@ const handleOnSubmit=(e)=>{
     const newForm= new FormData(e);
 const task = newForm.get("task");
 const hr =newForm.get("hr");
-const Obj ={task,hr};
-    taskList.push(Obj);
+const obj ={task,hr};
+    taskList.push(obj);
     console.log(taskList);
 };
 
@@ -26,4 +26,17 @@ str +=`<tr>
       </td>
     </tr>`
 });
+entryElm.innerHTML = str;
+
 };
+
+const randomIdGenerator =(lenghth=6)=>{
+    const str = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM1234567890";
+    let id ="";
+    for(let i=0;i<6;i++){
+        const randomIndex = Math.floor(Math.random()*str.length);
+        id += str[randomIndex];
+        
+    }
+    return id;
+}
